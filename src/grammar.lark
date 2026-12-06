@@ -1,0 +1,38 @@
+// ИКБО-63-25, вариант 16 — учебный конфигурационный язык
+
+%import common.WS
+%ignore WS
+
+COMMENT: /\|#[\s\S]*?#\|/
+%ignore COMMENT
+
+ARROW: "->"
+ARROW_EQ: "=>"
+
+?start: statement*
+
+statement: const_decl
+         | value
+
+const_decl: value ARROW NAME
+
+value: NUMBER
+     | STRING
+     | array
+     | dict
+     | const_ref
+
+array: "[" [array_items] "]"
+array_items: value (";" value)*
+
+dict: "{" [dict_items] "}"
+dict_items: dict_pair ("," dict_pair)*
+dict_pair: NAME ARROW_EQ value
+
+const_ref: "@(" NAME ")"
+
+NAME: /[A-Z]+/
+
+NUMBER: /-?(\d+\.\d*|\.\d+|\d+)([eE][-+]?\d+)?/
+
+STRING: "\"" /(?:[^"\\]|\\.)*/ "\""
