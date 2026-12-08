@@ -66,7 +66,20 @@ python -m src.main -o build\out.xml < examples\server.cfg
 run.bat build\out.xml examples\server.cfg
 ```
 
-На Linux/macOS: `./run.sh` (тесты) или `./run.sh out.xml examples/server.cfg`.
+**Git Bash (MINGW64)** — пути только с прямым слэшем `/`, иначе
+`examples\server.cfg` превратится в `examplesserver.cfg`:
+
+```bash
+./run.sh
+./run.sh out.xml examples/server.cfg
+py -m src.main -o out.xml < examples/server.cfg
+```
+
+`run.bat` в Git Bash лучше не использовать; в **cmd** или PowerShell:
+
+```bat
+run.bat out.xml examples\server.cfg
+```
 
 ## 4. Примеры использования
 

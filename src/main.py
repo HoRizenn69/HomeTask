@@ -37,6 +37,7 @@ def _read_stdin() -> str:
 def _write_output(path: str, xml_text: str) -> None:
     """Записывает XML в файл."""
     target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(xml_text, encoding="utf-8")
 
 
