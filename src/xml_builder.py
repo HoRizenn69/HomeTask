@@ -1,41 +1,41 @@
 """Построение XML из значений конфигурации."""
 
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 from xml.dom import minidom
 
 from src.ast_nodes import ConfigValue
 
 
-def _append_value(parent: ET.Element, value: ConfigValue) -> None:
+def _append_value(parent: element_tree.Element, value: ConfigValue) -> None:
     """Добавляет один элемент, соответствующий значению."""
     if isinstance(value, int):
-        node = ET.SubElement(parent, "number")
+        node = element_tree.SubElement(parent, "number")
         node.text = str(value)
         return
     if isinstance(value, float):
-        node = ET.SubElement(parent, "number")
+        node = element_tree.SubElement(parent, "number")
         node.text = repr(value)
         return
     if isinstance(value, str):
-        node = ET.SubElement(parent, "string")
+        node = element_tree.SubElement(parent, "string")
         node.text = value
         return
     if isinstance(value, list):
-        arr = ET.SubElement(parent, "array")
+        arr = element_tree.SubElement(parent, "array")
         for item in value:
-            item_el = ET.SubElement(arr, "item")
+            item_el = element_tree.SubElement(arr, "item")
             _append_value(item_el, item)
         return
     if isinstance(value, dict):
-        mapping = ET.SubElement(parent, "dict")
+        mapping = element_tree.SubElement(parent, "dict")
         for key, val in value.items():
-            entry = ET.SubElement(mapping, "entry", key=key)
+            entry = element_tree.SubElement(mapping, "entry", key=key)
             _append_value(entry, val)
         return
     raise TypeError(f"Неизвестный тип значения: {type(value)!r}")
 
 
-def build_document(values: list[ConfigValue]) -> ET.Element:
+def build_document(values: list[ConfigValue]) -> element_tree.Element:
     """
     Формирует корневой элемент document.
 
@@ -45,14 +45,14 @@ def build_document(values: list[ConfigValue]) -> ET.Element:
     Returns:
         Элемент ElementTree.
     """
-    root = ET.Element("document")
+    root = element_tree.Element("document")
     for value in values:
-        slot = ET.SubElement(root, "value")
+        slot = element_tree.SubElement(root, "value")
         _append_value(slot, value)
     return root
 
 
-def to_pretty_xml(root: ET.Element) -> str:
+def to_pretty_xml(root: element_tree.Element) -> str:
     """
     Сериализует дерево в UTF-8 XML с отступами.
 
@@ -62,7 +62,7 @@ def to_pretty_xml(root: ET.Element) -> str:
     Returns:
         Текст XML с объявлением кодировки.
     """
-    rough = ET.tostring(root, encoding="unicode")
+    rough = element_tree.tostring(root, encoding="unicode")
     parsed = minidom.parseString(rough)
     body = parsed.toprettyxml(indent="  ", encoding="utf-8")
     return body.decode("utf-8")

@@ -3,7 +3,7 @@
 from copy import deepcopy
 
 from src.ast_nodes import ConfigValue, Statement
-from src.constants import REF_TAG
+from src.constants import REF_TAG, REF_TUPLE_LEN
 
 
 class ConstResolver:
@@ -40,7 +40,11 @@ class ConstResolver:
 
     def _resolve(self, node: ConfigValue) -> ConfigValue:
         """Рекурсивно подставляет константы."""
-        if isinstance(node, tuple) and len(node) == 2 and node[0] == REF_TAG:
+        if (
+            isinstance(node, tuple)
+            and len(node) == REF_TUPLE_LEN
+            and node[0] == REF_TAG
+        ):
             return self._lookup(node[1])
         if isinstance(node, list):
             return [self._resolve(item) for item in node]

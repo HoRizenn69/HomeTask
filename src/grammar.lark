@@ -16,11 +16,14 @@ statement: const_decl
 
 const_decl: value ARROW NAME
 
-value: NUMBER
-     | STRING
+value: number_lit
+     | string_lit
      | array
      | dict
      | const_ref
+
+number_lit: NUMBER
+string_lit: STRING
 
 array: "[" [array_items] "]"
 array_items: value (";" value)*

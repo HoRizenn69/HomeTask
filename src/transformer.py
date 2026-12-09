@@ -68,10 +68,10 @@ class ConfigTransformer(Transformer):
         """Ссылка @(ИМЯ) на константу."""
         return ("ref", str(name))
 
-    def NUMBER(self, token: Token) -> ConfigValue:
+    def number_lit(self, token: Token) -> ConfigValue:
         """Числовой литерал."""
         return parse_number(str(token))
 
-    def STRING(self, token: Token) -> str:
+    def string_lit(self, token: Token) -> str:
         """Строковый литерал."""
         return _unquote_string(str(token))
